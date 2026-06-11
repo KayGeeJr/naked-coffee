@@ -11,7 +11,7 @@ export default function About() {
   const [ref, inView] = useInView()
 
   return (
-    <section id="about" className="py-28 lg:py-36 bg-cream-50" ref={ref}>
+    <section id="about" className="py-28 lg:py-36 bg-stone-50" ref={ref}>
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
 
@@ -21,21 +21,19 @@ export default function About() {
               inView ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-10'
             }`}
           >
-            {/* Main interior photo */}
-            <div className="relative rounded-2xl overflow-hidden aspect-[4/5] shadow-2xl">
+            <div className="relative rounded-2xl overflow-hidden aspect-[4/5] shadow-2xl ring-1 ring-emerald-200/50">
               <img
-                src="/images/naked_06.jpg"
-                alt="Naked Kitchen interior — dining space and coffee bar"
+                src="/images/naked_17.jpg"
+                alt="NAKED — signature green tile wall"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-espresso-900/70 to-transparent" />
+              <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-emerald-900/70 to-transparent" />
               <div className="absolute bottom-6 left-6">
-                <span className="font-mono text-xs text-cream-200/70 tracking-widest uppercase">Morningside, Sandton</span>
+                <span className="font-mono text-xs text-brass-300/80 tracking-widest uppercase">Morningside, Sandton</span>
               </div>
             </div>
 
-            {/* Floating bar counter card */}
-            <div className="absolute -bottom-6 -right-6 w-36 h-36 rounded-2xl overflow-hidden shadow-2xl ring-2 ring-white/10 rotate-2">
+            <div className="absolute -bottom-6 -right-6 w-36 h-36 rounded-2xl overflow-hidden shadow-2xl ring-2 ring-brass-400/20 rotate-2">
               <img
                 src="/images/naked_12.jpg"
                 alt="Naked coffee bar"
@@ -43,11 +41,10 @@ export default function About() {
               />
             </div>
 
-            {/* Accent dot grid */}
             <div
               className="absolute -top-8 -left-8 w-32 h-32 opacity-30"
               style={{
-                backgroundImage: 'radial-gradient(circle, #9a7045 1.5px, transparent 1.5px)',
+                backgroundImage: 'radial-gradient(circle, #1e6b28 1.5px, transparent 1.5px)',
                 backgroundSize: '12px 12px',
               }}
             />
@@ -60,11 +57,11 @@ export default function About() {
             }`}
           >
             <p className="section-label mb-5">Our Story</p>
-            <h2 className="font-serif text-4xl lg:text-5xl font-semibold text-espresso-900 leading-tight mb-7 text-balance">
+            <h2 className="font-serif text-4xl lg:text-5xl font-semibold text-emerald-900 leading-tight mb-7 text-balance">
               More than coffee —<br />
-              <em className="italic text-espresso-600">a way of life.</em>
+              <em className="italic text-emerald-600">a way of life.</em>
             </h2>
-            <div className="space-y-5 font-sans text-base text-espresso-600 leading-relaxed">
+            <div className="space-y-5 font-sans text-base text-emerald-700 leading-relaxed">
               <p>
                 Tucked inside Morningside Shopping Centre at the corner of
                 Outspan and Rivonia Roads, Naked Kitchen & Coffee Bar is
@@ -82,12 +79,11 @@ export default function About() {
               </p>
             </div>
 
-            {/* Stats */}
-            <div className="grid grid-cols-2 gap-6 mt-10 pt-10 border-t border-cream-200">
+            <div className="grid grid-cols-2 gap-6 mt-10 pt-10 border-t border-stone-200">
               {stats.map((s) => (
                 <div key={s.label}>
-                  <div className="font-serif text-3xl font-semibold text-espresso-800">{s.value}</div>
-                  <div className="font-mono text-xs text-espresso-400 uppercase tracking-wider mt-1">{s.label}</div>
+                  <div className="font-serif text-3xl font-semibold text-emerald-800">{s.value}</div>
+                  <div className="font-mono text-xs text-emerald-500 uppercase tracking-wider mt-1">{s.label}</div>
                 </div>
               ))}
             </div>

@@ -8,7 +8,7 @@ const services = [
     description: 'Order ahead and skip the wait. Your food and coffee will be ready when you arrive at Shop U38, Morningside.',
     cta: 'Order for Collection',
     type: 'collection',
-    accent: 'bg-cream-400/10 text-cream-400',
+    accent: 'bg-brass-400/10 text-brass-500',
   },
   {
     icon: Truck,
@@ -16,7 +16,7 @@ const services = [
     description: 'Prefer to stay in? We deliver across Sandton and surrounding areas. Quality maintained, every time.',
     cta: 'Order Delivery',
     type: 'delivery',
-    accent: 'bg-sage-200/10 text-sage-300',
+    accent: 'bg-emerald-100 text-emerald-600',
   },
   {
     icon: MapPin,
@@ -24,7 +24,7 @@ const services = [
     description: 'Find us inside Morningside Shopping Centre, corner Outspan & Rivonia Roads, Morningside, Sandton.',
     cta: 'Get Directions',
     type: 'directions',
-    accent: 'bg-amber-400/10 text-amber-400',
+    accent: 'bg-emerald-200/50 text-emerald-700',
     href: 'https://maps.google.com/?q=Naked+Kitchen+Coffee+Bar+Morningside+Sandton',
   },
   {
@@ -33,7 +33,7 @@ const services = [
     description: "Have a question or want to make a reservation? We'd love to hear from you.",
     cta: '011 883 0291',
     type: 'call',
-    accent: 'bg-sky-400/10 text-sky-400',
+    accent: 'bg-charcoal-800/5 text-charcoal-800',
     href: 'tel:+27118830291',
   },
   {
@@ -42,7 +42,7 @@ const services = [
     description: 'Enjoyed your visit? Share Naked Kitchen with a friend — good coffee deserves good company.',
     cta: 'Share',
     type: 'share',
-    accent: 'bg-rose-400/10 text-rose-400',
+    accent: 'bg-brass-200/30 text-brass-600',
   },
   {
     icon: Bookmark,
@@ -50,7 +50,7 @@ const services = [
     description: 'Add us to your favourites so you never have to wonder where to go for the perfect flat white.',
     cta: 'Save',
     type: 'save',
-    accent: 'bg-violet-400/10 text-violet-400',
+    accent: 'bg-emerald-50 text-emerald-600',
   },
 ]
 
@@ -78,7 +78,7 @@ export default function Services({ onOrder }) {
   }
 
   return (
-    <section id="services" className="py-28 lg:py-36 bg-cream-50" ref={ref}>
+    <section id="services" className="py-28 lg:py-36 bg-stone-50" ref={ref}>
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
 
         <div
@@ -87,7 +87,7 @@ export default function Services({ onOrder }) {
           }`}
         >
           <p className="section-label mb-4">How to Naked</p>
-          <h2 className="font-serif text-4xl lg:text-5xl font-semibold text-espresso-900 max-w-lg leading-tight">
+          <h2 className="font-serif text-4xl lg:text-5xl font-semibold text-emerald-900 max-w-lg leading-tight">
             Coffee on your terms.
           </h2>
         </div>
@@ -99,7 +99,7 @@ export default function Services({ onOrder }) {
               <div
                 key={s.title}
                 style={{ transitionDelay: `${i * 80}ms` }}
-                className={`group flex flex-col justify-between bg-white border border-cream-200 rounded-2xl p-7 card-hover cursor-pointer transition-all duration-700 ${
+                className={`group flex flex-col justify-between bg-white border border-stone-200 rounded-2xl p-7 card-hover cursor-pointer transition-all duration-700 hover:border-emerald-200 ${
                   inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
                 }`}
                 onClick={() => handleClick(s)}
@@ -108,14 +108,14 @@ export default function Services({ onOrder }) {
                   <div className={`w-11 h-11 rounded-xl flex items-center justify-center mb-5 ${s.accent}`}>
                     <Icon size={20} />
                   </div>
-                  <h3 className="font-serif text-xl font-medium text-espresso-800 mb-2">
+                  <h3 className="font-serif text-xl font-medium text-emerald-800 mb-2">
                     {s.title}
                   </h3>
-                  <p className="font-sans text-sm text-espresso-500 leading-relaxed">
+                  <p className="font-sans text-sm text-emerald-600 leading-relaxed">
                     {s.description}
                   </p>
                 </div>
-                <div className="mt-6 flex items-center gap-2 font-sans text-sm font-medium text-espresso-700 group-hover:text-espresso-900 transition-colors">
+                <div className="mt-6 flex items-center gap-2 font-sans text-sm font-medium text-emerald-700 group-hover:text-brass-600 transition-colors">
                   <span>{s.cta}</span>
                   <span className="translate-x-0 group-hover:translate-x-1 transition-transform duration-300">→</span>
                 </div>

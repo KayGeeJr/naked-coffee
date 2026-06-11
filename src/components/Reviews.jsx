@@ -65,7 +65,7 @@ function Stars({ count }) {
         <Star
           key={i}
           size={13}
-          className={i < count ? 'text-amber-400 fill-amber-400' : 'text-cream-300 fill-cream-300'}
+          className={i < count ? 'text-brass-400 fill-brass-400' : 'text-emerald-700 fill-emerald-700'}
         />
       ))}
     </div>
@@ -76,10 +76,9 @@ export default function Reviews() {
   const [ref, inView] = useInView()
 
   return (
-    <section id="reviews" className="py-28 lg:py-36 bg-espresso-900 overflow-hidden" ref={ref}>
+    <section id="reviews" className="py-28 lg:py-36 bg-emerald-900 tile-texture overflow-hidden" ref={ref}>
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
 
-        {/* Header with neon sign image */}
         <div
           className={`mb-14 transition-all duration-700 ${
             inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
@@ -87,21 +86,20 @@ export default function Reviews() {
         >
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 mb-0">
             <div>
-              <p className="section-label text-cream-400/50 mb-4">What People Say</p>
-              <h2 className="font-serif text-4xl lg:text-5xl font-semibold text-cream-100 leading-tight">
+              <p className="section-label text-brass-400/50 mb-4">What People Say</p>
+              <h2 className="font-serif text-4xl lg:text-5xl font-semibold text-stone-50 leading-tight">
                 Loved by Joburg.
               </h2>
               <div className="flex items-center gap-3 mt-4">
-                <span className="font-serif text-4xl text-cream-100 font-semibold">4.4</span>
+                <span className="font-serif text-4xl text-brass-300 font-semibold">4.4</span>
                 <div>
                   <Stars count={4} />
-                  <span className="font-mono text-[10px] text-cream-400/50 tracking-wider">467 Google reviews</span>
+                  <span className="font-mono text-[10px] text-brass-400/50 tracking-wider">467 Google reviews</span>
                 </div>
               </div>
             </div>
 
-            {/* Neon sign — the brand's signature piece */}
-            <div className="relative w-52 h-52 rounded-2xl overflow-hidden shrink-0 self-center lg:self-auto shadow-2xl rotate-1 hover:rotate-0 transition-transform duration-500">
+            <div className="relative w-52 h-52 rounded-2xl overflow-hidden shrink-0 self-center lg:self-auto shadow-2xl ring-2 ring-brass-400/20 rotate-1 hover:rotate-0 transition-transform duration-500">
               <img
                 src="/images/naked_18.jpg"
                 alt="You're My Favourite Addiction — Naked neon sign"
@@ -111,42 +109,37 @@ export default function Reviews() {
           </div>
         </div>
 
-        {/* Cards grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {reviews.map((r, i) => (
             <div
               key={r.name}
               style={{ transitionDelay: `${i * 70}ms` }}
-              className={`group relative bg-espresso-800/50 border border-espresso-700/40 rounded-2xl p-6 card-hover transition-all duration-700 ${
+              className={`group relative bg-emerald-800/50 border border-emerald-700/40 rounded-2xl p-6 card-hover transition-all duration-700 ${
                 inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
               }`}
             >
-              {/* Quote icon */}
-              <Quote size={24} className="text-cream-400/15 mb-4 -ml-1" />
+              <Quote size={24} className="text-brass-400/15 mb-4 -ml-1" />
 
-              {/* Stars */}
               <div className="mb-3">
                 <Stars count={r.rating} />
               </div>
 
-              {/* Text */}
-              <p className="font-sans text-sm text-cream-300/70 leading-relaxed mb-6 min-h-[5rem]">
+              <p className="font-sans text-sm text-stone-200/70 leading-relaxed mb-6 min-h-[5rem]">
                 "{r.text}"
               </p>
 
-              {/* Footer */}
-              <div className="flex items-end justify-between pt-4 border-t border-espresso-700/40">
+              <div className="flex items-end justify-between pt-4 border-t border-emerald-700/40">
                 <div>
-                  <div className="font-sans text-sm font-medium text-cream-200">{r.name}</div>
-                  <div className="font-mono text-[10px] text-cream-400/40 tracking-wider mt-0.5">{r.badge} · {r.date}</div>
+                  <div className="font-sans text-sm font-medium text-stone-100">{r.name}</div>
+                  <div className="font-mono text-[10px] text-brass-400/40 tracking-wider mt-0.5">{r.badge} · {r.date}</div>
                 </div>
                 <div className="text-right">
-                  <div className="font-mono text-[10px] text-cream-400/40 tracking-wider">{r.type}</div>
-                  <div className="font-mono text-[10px] text-cream-400/40 tracking-wider">{r.price}</div>
+                  <div className="font-mono text-[10px] text-brass-400/40 tracking-wider">{r.type}</div>
+                  <div className="font-mono text-[10px] text-brass-400/40 tracking-wider">{r.price}</div>
                 </div>
               </div>
 
-              <div className="absolute inset-0 rounded-2xl ring-1 ring-transparent group-hover:ring-cream-400/8 transition-all duration-300 pointer-events-none" />
+              <div className="absolute inset-0 rounded-2xl ring-1 ring-transparent group-hover:ring-brass-400/10 transition-all duration-300 pointer-events-none" />
             </div>
           ))}
         </div>
@@ -156,7 +149,7 @@ export default function Reviews() {
             href="https://g.page/r/naked-kitchen-coffee-morningside/review"
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-outline border-cream-700 text-cream-300 hover:bg-cream-100/10 hover:border-cream-300 inline-flex"
+            className="inline-flex items-center gap-2 border border-brass-400/40 text-brass-300 px-8 py-4 font-sans font-medium text-sm tracking-wide hover:bg-brass-400/10 hover:border-brass-300 transition-all duration-300 rounded-full"
           >
             Read More on Google
           </a>

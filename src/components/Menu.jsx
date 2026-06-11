@@ -90,11 +90,11 @@ const items = [
 ]
 
 const tagColors = {
-  Signature: 'bg-espresso-800 text-cream-100',
-  Popular: 'bg-cream-400 text-espresso-900',
-  Vegetarian: 'bg-sage-200 text-sage-500',
-  Vegan: 'bg-sage-300 text-sage-500',
-  Seasonal: 'bg-sky-100 text-sky-600',
+  Signature: 'bg-brass-500 text-emerald-900',
+  Popular: 'bg-brass-400/20 text-brass-300 border border-brass-400/30',
+  Vegetarian: 'bg-emerald-600/30 text-emerald-200',
+  Vegan: 'bg-emerald-500/30 text-emerald-100',
+  Seasonal: 'bg-stone-200/10 text-stone-300',
 }
 
 export default function Menu() {
@@ -104,27 +104,25 @@ export default function Menu() {
   const filtered = active === 'All' ? items : items.filter((i) => i.category === active)
 
   return (
-    <section id="menu" className="py-28 lg:py-36 bg-espresso-900" ref={ref}>
+    <section id="menu" className="py-28 lg:py-36 bg-emerald-900 tile-texture" ref={ref}>
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
 
-        {/* Header */}
         <div
           className={`mb-14 transition-all duration-700 ${
             inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
           }`}
         >
-          <p className="section-label text-cream-400/60 mb-4">Our Menu</p>
+          <p className="section-label text-brass-400/60 mb-4">Our Menu</p>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <h2 className="font-serif text-4xl lg:text-5xl font-semibold text-cream-100 max-w-md leading-tight">
+            <h2 className="font-serif text-4xl lg:text-5xl font-semibold text-stone-50 max-w-md leading-tight">
               Plates that tell a story.
             </h2>
-            <p className="font-sans text-sm text-cream-400/60 max-w-xs leading-relaxed">
+            <p className="font-sans text-sm text-brass-300/60 max-w-xs leading-relaxed">
               Menu changes daily with seasonal ingredients. Prices in ZAR.
             </p>
           </div>
         </div>
 
-        {/* Category filter */}
         <div
           className={`flex gap-2 flex-wrap mb-12 transition-all duration-700 delay-100 ${
             inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
@@ -136,8 +134,8 @@ export default function Menu() {
               onClick={() => setActive(cat)}
               className={`px-5 py-2 rounded-full font-sans text-xs font-medium tracking-wide transition-all duration-300 ${
                 active === cat
-                  ? 'bg-cream-400 text-espresso-900'
-                  : 'border border-cream-700/30 text-cream-400/60 hover:border-cream-400/50 hover:text-cream-300'
+                  ? 'bg-brass-500 text-emerald-900'
+                  : 'border border-emerald-600/40 text-brass-300/60 hover:border-brass-400/50 hover:text-brass-300'
               }`}
             >
               {cat}
@@ -145,56 +143,52 @@ export default function Menu() {
           ))}
         </div>
 
-        {/* Grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.map((item, i) => (
             <div
               key={item.name}
               style={{ transitionDelay: `${i * 60}ms` }}
-              className={`group relative bg-espresso-800/60 border border-espresso-700/40 rounded-2xl overflow-hidden cursor-default card-hover transition-all duration-700 ${
+              className={`group relative bg-emerald-800/60 border border-emerald-700/40 rounded-2xl overflow-hidden cursor-default card-hover transition-all duration-700 ${
                 inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
               }`}
             >
-              {/* Photo thumbnail */}
               <div className="relative h-44 overflow-hidden">
                 <img
                   src={item.image}
                   alt={item.name}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-espresso-900/70 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/70 via-transparent to-transparent" />
                 {item.tag && (
-                  <span className={`absolute top-3 right-3 text-[10px] font-mono px-2.5 py-1 rounded-full tracking-wider uppercase ${tagColors[item.tag] || 'bg-cream-200 text-espresso-700'}`}>
+                  <span className={`absolute top-3 right-3 text-[10px] font-mono px-2.5 py-1 rounded-full tracking-wider uppercase ${tagColors[item.tag] || 'bg-emerald-700 text-stone-200'}`}>
                     {item.tag}
                   </span>
                 )}
               </div>
 
-              {/* Text */}
               <div className="p-5">
-                <h3 className="font-serif text-lg font-medium text-cream-100 leading-snug mb-2 group-hover:text-cream-300 transition-colors">
+                <h3 className="font-serif text-lg font-medium text-stone-50 leading-snug mb-2 group-hover:text-brass-300 transition-colors">
                   {item.name}
                 </h3>
-                <p className="font-sans text-sm text-cream-400/60 leading-relaxed mb-5 min-h-[3rem]">
+                <p className="font-sans text-sm text-stone-200/60 leading-relaxed mb-5 min-h-[3rem]">
                   {item.description}
                 </p>
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-base font-medium text-cream-300">
+                  <span className="font-mono text-base font-medium text-brass-300">
                     {item.price}
                   </span>
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-espresso-500">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-500">
                     {item.category}
                   </span>
                 </div>
               </div>
 
-              <div className="absolute inset-0 rounded-2xl ring-1 ring-transparent group-hover:ring-cream-400/10 transition-all duration-300 pointer-events-none" />
+              <div className="absolute inset-0 rounded-2xl ring-1 ring-transparent group-hover:ring-brass-400/15 transition-all duration-300 pointer-events-none" />
             </div>
           ))}
         </div>
 
-        {/* Note */}
-        <p className="mt-10 font-mono text-xs text-cream-400/40 text-center tracking-wider">
+        <p className="mt-10 font-mono text-xs text-brass-400/40 text-center tracking-wider">
           Full menu available in-store · Items subject to availability
         </p>
       </div>
